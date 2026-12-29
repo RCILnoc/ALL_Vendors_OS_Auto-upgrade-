@@ -1,0 +1,39 @@
+﻿All Vendor OS Auto-Upgrader v2.0.0 (RailTel NOC — Standalone Windows App)
+=========================================================================
+
+NO PYTHON INSTALLATION REQUIRED!
+This single executable bundles Python 3.14, Tkinter GUI, RailTel branding,
+pure-Python RFC 854 Telnet client, and openpyxl Excel reporting inside
+AllVendorOSAutoUpgrader.exe.
+
+System Requirements
+-------------------
+- Windows 10 or Windows 11 (64-bit)
+- No Admin rights or Python installation required
+
+Quick Start
+-----------
+1. Extract/copy AllVendorOSAutoUpgrader.exe into its own folder
+   (for example: Documents\AllVendorOSAutoUpgrader\).
+   If run from a read-only folder or network share, settings and reports are
+   saved automatically in Documents\AllVendorOSAutoUpgrader\.
+2. Double-click AllVendorOSAutoUpgrader.exe.
+   - If Windows SmartScreen shows "Windows protected your PC" (because this
+     internal tool is unsigned), click "More info" -> "Run anyway".
+3. Test safely first using "Dummy Run" (top bar):
+   - Runs against a built-in local mock Telnet router on 127.0.0.1 with zero
+     real network traffic.
+   - Double-click any completed row to view the raw CLI transcript.
+4. For real routers ("Live Upgrade"):
+   - Select your Vendor from the dropdown (Default LER, Cisco IOS/IOS-XE,
+     Huawei VRP, Juniper Junos, Nokia SR OS, MikroTik RouterOS) or click
+     "+ Add Vendor" to save any custom vendor name and OS upgrade command(s).
+   - Enter Router IPs, Login ID, Login Password (leave blank to auto-press Enter),
+     and tick/untick "Enable Password" (untick to skip EN/enable mode).
+   - Select "Live Upgrade" and click "Start Upgrade".
+
+Safety Guarantees
+-----------------
+- Passwords are NEVER saved to settings.json and are redacted (******) in all logs.
+- Reboot, reload, and reset commands are automatically blocked.
+- Interactive reboot/reload prompts during OS staging are declined ("n" / "no").

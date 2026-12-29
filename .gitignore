@@ -1,0 +1,7 @@
+﻿__pycache__/
+*.py[cod]
+.pytest_cache/
+build/
+reports/
+settings.json
+*.log
