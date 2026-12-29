@@ -1,0 +1,19 @@
+{
+  "login_id": "",
+  "routers_text": "",
+  "commands_text": "download system ftp 192.168.1.100 upgrade upg4Ftp# slot 8 10.4.83.system.bin\ndownload system ftp 192.168.1.100 upgrade upg4Ftp# slot 7 10.4.83.system.bin",
+  "port": 23,
+  "enable_command": "EN",
+  "save_command": "write",
+  "verify_startup": true,
+  "run_save_command": true,
+  "auto_export": true,
+  "max_workers": 5,
+  "skip_if_already_upgraded": true,
+  "stagger_delay": 2.0,
+  "download_retries": 1,
+  "connect_timeout": 10.0,
+  "download_idle_timeout": 180.0,
+  "download_max_timeout": 900.0,
+  "output_dir": ""
+}

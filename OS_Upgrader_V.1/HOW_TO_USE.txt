@@ -1,0 +1,73 @@
+Router OS Auto-Upgrader v1.1.0 — Quick-Start & Operator SOP
+==============================================================
+
+Prerequisites
+-------------
+- Windows 10 or Windows 11 (64-bit).
+- NO Python, pip, or external libraries required.
+  RouterOSAutoUpgrader.exe is completely standalone.
+
+First Run & Windows SmartScreen
+-------------------------------
+- Double-click RouterOSAutoUpgrader.exe to launch.
+- Because this internal NOC tool is unsigned, Windows Defender SmartScreen may
+  show "Windows protected your PC". Click "More info" -> "Run anyway".
+- Optional: Double-click Verify_App.bat to run the automated health check
+  (tests GUI launch, local Telnet simulation, Excel/CSV export, password
+  redaction, portable settings, and safety guards).
+- File integrity checksum is stored in SHA256SUMS.txt.
+
+Portability
+-----------
+- You may copy this entire folder to any engineer's PC or USB drive.
+- settings.json uses an empty "output_dir" so reports are automatically saved
+  inside .\reports\ relative to the app folder (or Documents\RouterOSAutoUpgrader\
+  if launched from a read-only folder or network share).
+
+Step-by-Step Workflow
+---------------------
+1. SAFE TEST (No real network traffic)
+   - Select "Simulated Router (Mock)" in the top bar.
+   - Optionally enter one or more IPs (defaults to 127.0.0.1 if blank).
+   - Click "Start Upgrade".
+   - The app starts an embedded local mock LER Telnet server and runs the real
+     Telnet engine end-to-end (Login -> EN -> FTP download -> sh startup -> write -> exit).
+   - Double-click any completed row to inspect the full redacted CLI transcript.
+
+2. PRE-FLIGHT CONNECTIVITY CHECK
+   - Paste router IPs or click "Load IPs (.txt/.csv)" (see sample_routers.txt).
+   - Click "Test Connectivity" to verify TCP port 23 reachability before starting.
+
+3. LIVE UPGRADE
+   - Confirm the Router IPs and OS Upgrade Commands (Slot 8 & Slot 7 pre-filled).
+   - Enter Login ID, Login Password, and Enable Password.
+     (Warning prompt appears if passwords are left blank to prevent TACACS+ lockouts.)
+   - Recommended defaults:
+     * Verify startup (sh startup slot X): ON
+     * Skip slot if already upgraded: ON
+     * Auto-save logs & Excel: ON
+     * Save config on router: write
+     * Workers: 5  |  Stagger(s): 2  |  Retries: 1
+   - Select "Live Upgrade", click "Start Upgrade", and confirm the dialog.
+
+4. RETRY FAILED ROUTERS
+   - After a batch finishes, click "Load Failed" to load only FAILED,
+     UNREACHABLE, or STOPPED router IPs back into the input box for a 1-click retry.
+
+5. REPORTS & LOGS
+   - Automatic per-run folder: .\reports\upgrade_<mode>_<YYYYMMDD_HHMMSS>\
+     * <router_ip>.log       : Full password-redacted transcript per router
+     * upgrade_report.xlsx   : Styled Excel summary (status colors, filters, freeze pane)
+   - Manual export via "Export Excel Report" supports both .xlsx and real .csv.
+   - Spreadsheet formula prefixes (=, +, @) are sanitized automatically.
+
+Built-in Safety Guarantees
+--------------------------
+- Passwords are NEVER saved to settings.json or any file on disk.
+- Login and Enable passwords are automatically redacted (******) in the live
+  console, transcript viewer, and saved .log files.
+- reboot / reload / reset commands are blocked everywhere (upgrade commands,
+  Enable command, Save command, and chained commands using ;, &&, ||, or |).
+- Pre-check skips FTP downloads for slots already holding the target version.
+- Sends "exit" after a clean upgrade so router VTY sessions are released immediately.
+- Never auto-reboots routers.
